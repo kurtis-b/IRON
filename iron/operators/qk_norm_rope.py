@@ -180,8 +180,10 @@ class QKNormRoPE(Operator):
     def tolerance(self) -> Tolerance:
         return Tolerance.relative(
             2**-8,
-            atol=2**-9,
-            note="one bf16 rounding of the float32 result (2^-8 relative at most); "
-            "atol for rotations that cancel, whose terms are of order |w|, and "
-            "the dropped lo * lo limb products, 2^-16 of them",
+            atol=2**-11,
+            note="one bf16 rounding (one ulp); atol bounds a cancelling rotation's "
+            "float32 error, ~3 * 2^-17 * max|x w| with |x w| <= 2 sqrt(128) "
+            "(lo * lo products dropped, 2^-18). Per element this cannot see a "
+            "missing limb (1 ulp either way): emulated, the kernel differs from "
+            "the reference in 0.14% of elements, one without r_lo in 27%",
         )
