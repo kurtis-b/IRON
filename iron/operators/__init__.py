@@ -20,6 +20,7 @@ from .log import Log
 from .magnitude import Magnitude
 from .merge import Merge
 from .mha import MHA
+from .qk_norm_rope import QKNormRoPE
 from .relu import ReLU
 from .resample.op import PatchPositions, Resample, ResampleTaps
 from .rms_norm import RMSNorm
@@ -51,6 +52,7 @@ __all__ = [
     "Magnitude",
     "Merge",
     "PatchPositions",
+    "QKNormRoPE",
     "RMSNorm",
     "ReLU",
     "Resample",
