@@ -20,6 +20,7 @@ from .log import Log
 from .magnitude import Magnitude
 from .merge import Merge
 from .mha import MHA
+from .mha_fused import FusedMHA
 from .qk_norm_rope import QKNormRoPE
 from .relu import ReLU
 from .resample.op import PatchPositions, Resample, ResampleTaps
@@ -40,6 +41,7 @@ __all__ = [
     "ElementwiseAdd",
     "ElementwiseMul",
     "Emit",
+    "FusedMHA",
     "GELU",
     "GEMM",
     "GEMV",
